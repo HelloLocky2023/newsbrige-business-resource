@@ -2,7 +2,7 @@
 @section('title','Articles')
 @section('content')
 <div class="nb-admin-card">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap"><h2 style="margin:0">Articles &amp; Case Studies</h2><a class="nb-btn nb-btn-primary nb-btn-sm" href="{{ route('articles.create') }}">+ New article</a></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap"><h2 style="margin:0">Articles &amp; Case Studies</h2><a class="nb-btn nb-btn-primary nb-btn-sm" href="{{ route('admin.articles.create') }}">+ New article</a></div>
     <form method="get" style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap">
         <input class="nb-input" style="max-width:260px" name="q" value="{{ request('q') }}" placeholder="Search title or slug">
         <select class="nb-select" style="max-width:170px" name="status"><option value="">All statuses</option>@foreach(['DRAFT','PUBLISHED','ARCHIVED'] as $s)<option value="{{ $s }}" @selected(request('status')===$s)>{{ $s }}</option>@endforeach</select>
@@ -15,10 +15,10 @@
         <td>{{ $item->content_type }}</td><td><span class="nb-badge {{ $item->status==='PUBLISHED'?'nb-badge-ok':($item->status==='DRAFT'?'nb-badge-warn':'') }}">{{ $item->status }}</span></td>
         <td>{{ optional($item->published_at)->format('M j, Y') ?? '—' }}</td>
         <td style="white-space:nowrap">
-            <a class="nb-btn nb-btn-outline nb-btn-sm" href="{{ route('articles.preview',$item) }}">Preview</a>
-            <a class="nb-btn nb-btn-outline nb-btn-sm" href="{{ route('articles.edit',$item) }}">Edit</a>
-            <form style="display:inline" method="post" action="{{ route('articles.status',$item) }}">@csrf<input type="hidden" name="status" value="{{ $item->status==='PUBLISHED'?'DRAFT':'PUBLISHED' }}"><button class="nb-btn nb-btn-outline nb-btn-sm" type="submit">{{ $item->status==='PUBLISHED'?'Unpublish':'Publish' }}</button></form>
-            <form style="display:inline" method="post" action="{{ route('articles.destroy',$item) }}" onsubmit="return confirm('Move this item to trash?')">@csrf @method('DELETE')<button class="nb-btn nb-btn-outline nb-btn-sm" type="submit">Delete</button></form>
+            <a class="nb-btn nb-btn-outline nb-btn-sm" href="{{ route('admin.articles.preview',$item) }}">Preview</a>
+            <a class="nb-btn nb-btn-outline nb-btn-sm" href="{{ route('admin.articles.edit',$item) }}">Edit</a>
+            <form style="display:inline" method="post" action="{{ route('admin.articles.status',$item) }}">@csrf<input type="hidden" name="status" value="{{ $item->status==='PUBLISHED'?'DRAFT':'PUBLISHED' }}"><button class="nb-btn nb-btn-outline nb-btn-sm" type="submit">{{ $item->status==='PUBLISHED'?'Unpublish':'Publish' }}</button></form>
+            <form style="display:inline" method="post" action="{{ route('admin.articles.destroy',$item) }}" onsubmit="return confirm('Move this item to trash?')">@csrf @method('DELETE')<button class="nb-btn nb-btn-outline nb-btn-sm" type="submit">Delete</button></form>
         </td></tr>
     @empty<tr><td colspan="6">No articles found.</td></tr>@endforelse
     </tbody></table>

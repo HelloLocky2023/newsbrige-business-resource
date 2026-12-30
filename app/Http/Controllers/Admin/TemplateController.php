@@ -53,7 +53,7 @@ class TemplateController extends Controller
         $data['is_featured'] = $request->boolean('is_featured');
         $data['published_at'] = $data['status'] === 'PUBLISHED' ? now() : null;
         $item = Template::create($data);
-        return redirect()->route('templates.edit', $item)->with('success', 'Template created. Upload its files below.');
+        return redirect()->route('admin.templates.edit', $item)->with('success', 'Template created. Upload its files below.');
     }
 
     public function edit(Template $template): View
@@ -75,7 +75,7 @@ class TemplateController extends Controller
     public function destroy(Template $template): RedirectResponse
     {
         $template->delete();
-        return redirect()->route('templates.index')->with('success', 'Template moved to trash.');
+        return redirect()->route('admin.templates.index')->with('success', 'Template moved to trash.');
     }
 
     public function uploadFile(Request $request, Template $template): RedirectResponse

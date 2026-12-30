@@ -2,7 +2,7 @@
 @section('title',$item->exists?'Edit Category':'New Category')
 @section('content')
 <div class="nb-admin-card" style="max-width:760px"><h2>{{ $item->exists?'Edit':'Create' }} category</h2>
-<form method="post" action="{{ $item->exists?route('categories.update',$item):route('categories.store') }}">@csrf @if($item->exists)@method('PUT')@endif
+<form method="post" action="{{ $item->exists?route('admin.categories.update',$item):route('admin.categories.store') }}">@csrf @if($item->exists)@method('PUT')@endif
 <div class="nb-grid nb-grid-2">
 <div class="nb-field"><label class="nb-label">Name</label><input class="nb-input" name="name" maxlength="150" value="{{ old('name',$item->name) }}" required></div>
 <div class="nb-field"><label class="nb-label">Slug</label><input class="nb-input" name="slug" value="{{ old('slug',$item->slug) }}" placeholder="auto-generated"></div>
@@ -13,6 +13,6 @@
 </div>
 <div class="nb-field"><label class="nb-label">Description</label><textarea class="nb-textarea" style="min-height:80px" name="description">{{ old('description',$item->description) }}</textarea></div>
 <div class="nb-grid nb-grid-2"><div class="nb-field"><label class="nb-label">SEO title</label><input class="nb-input" name="seo_title" maxlength="255" value="{{ old('seo_title',$item->seo_title) }}"></div><div class="nb-field"><label class="nb-label">SEO description</label><input class="nb-input" name="seo_description" maxlength="500" value="{{ old('seo_description',$item->seo_description) }}"></div></div>
-<div style="margin-top:18px"><button class="nb-btn nb-btn-primary">Save category</button> <a class="nb-btn nb-btn-outline" href="{{ route('categories.index') }}">Back</a></div>
+<div style="margin-top:18px"><button class="nb-btn nb-btn-primary">Save category</button> <a class="nb-btn nb-btn-outline" href="{{ route('admin.categories.index') }}">Back</a></div>
 </form></div>
 @endsection

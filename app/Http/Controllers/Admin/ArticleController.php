@@ -58,7 +58,7 @@ class ArticleController extends Controller
         $data['is_featured'] = $request->boolean('is_featured');
         $data['published_at'] = $data['status'] === 'PUBLISHED' ? now() : null;
         Article::create($data);
-        return redirect()->route('articles.index')->with('success', 'Article created.');
+        return redirect()->route('admin.articles.index')->with('success', 'Article created.');
     }
 
     public function edit(Article $article): View
@@ -75,7 +75,7 @@ class ArticleController extends Controller
             $data['published_at'] = now();
         }
         $article->update($data);
-        return redirect()->route('articles.index')->with('success', 'Article updated.');
+        return redirect()->route('admin.articles.index')->with('success', 'Article updated.');
     }
 
     public function destroy(Article $article): RedirectResponse

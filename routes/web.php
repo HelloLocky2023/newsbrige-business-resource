@@ -61,36 +61,36 @@ Route::prefix('admin')->group(function () {
         Route::get('/password', [Admin\AuthController::class, 'showPassword'])->name('admin.password');
         Route::post('/password', [Admin\AuthController::class, 'updatePassword'])->name('admin.password.update');
 
-        Route::resource('articles', Admin\ArticleController::class)->except(['show']);
-        Route::post('/articles/{article}/status', [Admin\ArticleController::class, 'status'])->name('articles.status');
-        Route::get('/articles/{article}/preview', [Admin\ArticleController::class, 'preview'])->name('articles.preview');
+        Route::resource('articles', Admin\ArticleController::class)->except(['show'])->names('admin.articles');
+        Route::post('/articles/{article}/status', [Admin\ArticleController::class, 'status'])->name('admin.articles.status');
+        Route::get('/articles/{article}/preview', [Admin\ArticleController::class, 'preview'])->name('admin.articles.preview');
 
-        Route::resource('templates', Admin\TemplateController::class)->except(['show']);
-        Route::post('/templates/{template}/files', [Admin\TemplateController::class, 'uploadFile'])->name('templates.files.upload');
-        Route::delete('/templates/{template}/files/{file}', [Admin\TemplateController::class, 'deleteFile'])->name('templates.files.delete');
+        Route::resource('templates', Admin\TemplateController::class)->except(['show'])->names('admin.templates');
+        Route::post('/templates/{template}/files', [Admin\TemplateController::class, 'uploadFile'])->name('admin.templates.files.upload');
+        Route::delete('/templates/{template}/files/{file}', [Admin\TemplateController::class, 'deleteFile'])->name('admin.templates.files.delete');
 
-        Route::resource('resources', Admin\ResourceController::class)->except(['show']);
-        Route::resource('categories', Admin\CategoryController::class)->except(['show']);
+        Route::resource('resources', Admin\ResourceController::class)->except(['show'])->names('admin.resources');
+        Route::resource('categories', Admin\CategoryController::class)->except(['show'])->names('admin.categories');
 
-        Route::get('/messages', [Admin\MessageController::class, 'index'])->name('messages.index');
-        Route::get('/messages/{message}', [Admin\MessageController::class, 'show'])->name('messages.show');
-        Route::post('/messages/{message}/status', [Admin\MessageController::class, 'status'])->name('messages.status');
-        Route::delete('/messages/{message}', [Admin\MessageController::class, 'destroy'])->name('messages.destroy');
+        Route::get('/messages', [Admin\MessageController::class, 'index'])->name('admin.messages.index');
+        Route::get('/messages/{message}', [Admin\MessageController::class, 'show'])->name('admin.messages.show');
+        Route::post('/messages/{message}/status', [Admin\MessageController::class, 'status'])->name('admin.messages.status');
+        Route::delete('/messages/{message}', [Admin\MessageController::class, 'destroy'])->name('admin.messages.destroy');
 
-        Route::get('/configs', [Admin\SiteConfigController::class, 'index'])->name('configs.index');
-        Route::post('/configs', [Admin\SiteConfigController::class, 'update'])->name('configs.update');
+        Route::get('/configs', [Admin\SiteConfigController::class, 'index'])->name('admin.configs.index');
+        Route::post('/configs', [Admin\SiteConfigController::class, 'update'])->name('admin.configs.update');
 
-        Route::get('/releases', [Admin\ReleaseController::class, 'index'])->name('releases.index');
-        Route::post('/releases', [Admin\ReleaseController::class, 'store'])->name('releases.store');
-        Route::delete('/releases/{release}', [Admin\ReleaseController::class, 'destroy'])->name('releases.destroy');
+        Route::get('/releases', [Admin\ReleaseController::class, 'index'])->name('admin.releases.index');
+        Route::post('/releases', [Admin\ReleaseController::class, 'store'])->name('admin.releases.store');
+        Route::delete('/releases/{release}', [Admin\ReleaseController::class, 'destroy'])->name('admin.releases.destroy');
 
-        Route::get('/subscribers', [Admin\SubscriberController::class, 'index'])->name('subscribers.index');
-        Route::get('/logs', [Admin\OperationLogController::class, 'index'])->name('logs.index');
+        Route::get('/subscribers', [Admin\SubscriberController::class, 'index'])->name('admin.subscribers.index');
+        Route::get('/logs', [Admin\OperationLogController::class, 'index'])->name('admin.logs.index');
 
-        Route::get('/ai', [Admin\AIController::class, 'index'])->name('ai.index');
+        Route::get('/ai', [Admin\AIController::class, 'index'])->name('admin.ai.index');
         Route::post('/ai/{action}', [Admin\AIController::class, 'run'])
             ->whereIn('action', ['polish', 'quality', 'seo', 'summary', 'category'])
-            ->middleware('throttle:20,1')->name('ai.run');
+            ->middleware('throttle:20,1')->name('admin.ai.run');
     });
 });
 

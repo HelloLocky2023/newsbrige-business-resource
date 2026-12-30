@@ -2,7 +2,7 @@
 @section('title',$item->exists?'Edit Template':'New Template')
 @section('content')
 <div class="nb-admin-card"><h2>{{ $item->exists?'Edit':'Create' }} template</h2>
-<form method="post" action="{{ $item->exists?route('templates.update',$item):route('templates.store') }}">@csrf @if($item->exists)@method('PUT')@endif
+<form method="post" action="{{ $item->exists?route('admin.templates.update',$item):route('admin.templates.store') }}">@csrf @if($item->exists)@method('PUT')@endif
 <div class="nb-grid nb-grid-2">
     <div class="nb-field"><label class="nb-label">Title</label><input class="nb-input" name="title" maxlength="255" value="{{ old('title',$item->title) }}" required></div>
     <div class="nb-field"><label class="nb-label">Slug</label><input class="nb-input" name="slug" value="{{ old('slug',$item->slug) }}" placeholder="auto-generated"></div>
@@ -13,14 +13,14 @@
 <div class="nb-field"><label class="nb-label">Description / how to use (HTML)</label><textarea class="nb-textarea" style="min-height:260px" name="content">{{ old('content',$item->content) }}</textarea></div>
 <div class="nb-grid nb-grid-2"><div class="nb-field"><label class="nb-label">SEO title</label><input class="nb-input" name="seo_title" maxlength="255" value="{{ old('seo_title',$item->seo_title) }}"></div><div class="nb-field"><label class="nb-label">SEO description</label><input class="nb-input" name="seo_description" maxlength="500" value="{{ old('seo_description',$item->seo_description) }}"></div></div>
 <label class="nb-small"><input type="checkbox" name="is_featured" value="1" @checked(old('is_featured',$item->is_featured))> Featured on homepage</label>
-<div style="margin-top:18px"><button class="nb-btn nb-btn-primary" type="submit">Save template</button> <a class="nb-btn nb-btn-outline" href="{{ route('templates.index') }}">Back</a></div>
+<div style="margin-top:18px"><button class="nb-btn nb-btn-primary" type="submit">Save template</button> <a class="nb-btn nb-btn-outline" href="{{ route('admin.templates.index') }}">Back</a></div>
 </form></div>
 @if($item->exists)
 <div class="nb-admin-card"><h2>Files</h2>
 <table class="nb-table"><thead><tr><th>Name</th><th>Type</th><th>Size</th><th>Downloads</th><th></th></tr></thead><tbody>
-@forelse($files as $f)<tr><td>{{ $f->file_name }}</td><td>{{ $f->file_type }}</td><td>{{ number_format($f->file_size/1024,1) }} KB</td><td>{{ $f->download_count }}</td><td><form method="post" action="{{ route('templates.files.delete',[$item,$f]) }}" onsubmit="return confirm('Remove this file record?')">@csrf @method('DELETE')<button class="nb-btn nb-btn-outline nb-btn-sm" type="submit">Remove</button></form></td></tr>
+@forelse($files as $f)<tr><td>{{ $f->file_name }}</td><td>{{ $f->file_type }}</td><td>{{ number_format($f->file_size/1024,1) }} KB</td><td>{{ $f->download_count }}</td><td><form method="post" action="{{ route('admin.templates.files.delete',[$item,$f]) }}" onsubmit="return confirm('Remove this file record?')">@csrf @method('DELETE')<button class="nb-btn nb-btn-outline nb-btn-sm" type="submit">Remove</button></form></td></tr>
 @empty<tr><td colspan="5">No files uploaded.</td></tr>@endforelse</tbody></table>
-<form method="post" action="{{ route('templates.files.upload',$item) }}" enctype="multipart/form-data" style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">@csrf
+<form method="post" action="{{ route('admin.templates.files.upload',$item) }}" enctype="multipart/form-data" style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">@csrf
 <input type="file" name="file" required accept=".docx,.xlsx,.pdf,.csv,.txt">
 <input class="nb-input" style="max-width:260px" name="file_name" placeholder="Display name (optional)">
 <button class="nb-btn nb-btn-primary nb-btn-sm" type="submit">Upload file</button></form>

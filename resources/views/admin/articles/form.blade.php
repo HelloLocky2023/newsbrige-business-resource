@@ -3,7 +3,7 @@
 @section('content')
 <div class="nb-admin-card">
     <h2>{{ $item->exists ? 'Edit' : 'Create' }} article</h2>
-    <form method="post" action="{{ $item->exists ? route('articles.update',$item) : route('articles.store') }}">
+    <form method="post" action="{{ $item->exists ? route('admin.articles.update',$item) : route('admin.articles.store') }}">
         @csrf @if($item->exists) @method('PUT') @endif
         <div class="nb-grid nb-grid-2">
             <div class="nb-field"><label class="nb-label">Title</label><input class="nb-input" name="title" maxlength="255" value="{{ old('title',$item->title) }}" required></div>
@@ -20,7 +20,7 @@
             <div class="nb-field"><label class="nb-label">SEO description</label><input class="nb-input" name="seo_description" maxlength="500" value="{{ old('seo_description',$item->seo_description) }}"></div>
         </div>
         <label class="nb-small"><input type="checkbox" name="is_featured" value="1" @checked(old('is_featured',$item->is_featured))> Featured on homepage</label>
-        <div style="margin-top:20px"><button class="nb-btn nb-btn-primary" type="submit">Save article</button> <a class="nb-btn nb-btn-outline" href="{{ route('articles.index') }}">Back</a></div>
+        <div style="margin-top:20px"><button class="nb-btn nb-btn-primary" type="submit">Save article</button> <a class="nb-btn nb-btn-outline" href="{{ route('admin.articles.index') }}">Back</a></div>
     </form>
 </div>
 @endsection

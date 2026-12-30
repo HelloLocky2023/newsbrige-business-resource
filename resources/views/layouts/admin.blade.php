@@ -20,17 +20,17 @@
         <div class="group">Overview</div>
         <a class="{{ request()->routeIs('admin.dashboard')?'active':'' }}" href="{{ route('admin.dashboard') }}">Dashboard</a>
         <div class="group">Content</div>
-        <a class="{{ request()->routeIs('articles.*')?'active':'' }}" href="{{ route('articles.index') }}">Articles</a>
-        <a class="{{ request()->routeIs('templates.*')?'active':'' }}" href="{{ route('templates.index') }}">Templates</a>
-        <a class="{{ request()->routeIs('resources.*')?'active':'' }}" href="{{ route('resources.index') }}">Tools &amp; Resources</a>
-        <a class="{{ request()->routeIs('categories.*')?'active':'' }}" href="{{ route('categories.index') }}">Categories</a>
+        <a class="{{ request()->routeIs('articles.*')?'active':'' }}" href="{{ route('admin.articles.index') }}">Articles</a>
+        <a class="{{ request()->routeIs('templates.*')?'active':'' }}" href="{{ route('admin.templates.index') }}">Templates</a>
+        <a class="{{ request()->routeIs('resources.*')?'active':'' }}" href="{{ route('admin.resources.index') }}">Tools &amp; Resources</a>
+        <a class="{{ request()->routeIs('categories.*')?'active':'' }}" href="{{ route('admin.categories.index') }}">Categories</a>
         <div class="group">Operations</div>
-        <a class="{{ request()->routeIs('messages.*')?'active':'' }}" href="{{ route('messages.index') }}">Contact Messages</a>
-        <a class="{{ request()->routeIs('subscribers.*')?'active':'' }}" href="{{ route('subscribers.index') }}">Subscribers</a>
-        <a class="{{ request()->routeIs('configs.*')?'active':'' }}" href="{{ route('configs.index') }}">Site Config</a>
-        <a class="{{ request()->routeIs('releases.*')?'active':'' }}" href="{{ route('releases.index') }}">Version Updates</a>
-        <a class="{{ request()->routeIs('logs.*')?'active':'' }}" href="{{ route('logs.index') }}">Operation Log</a>
-        <a class="{{ request()->routeIs('ai.*')?'active':'' }}" href="{{ route('ai.index') }}">AI Assist</a>
+        <a class="{{ request()->routeIs('messages.*')?'active':'' }}" href="{{ route('admin.messages.index') }}">Contact Messages</a>
+        <a class="{{ request()->routeIs('subscribers.*')?'active':'' }}" href="{{ route('admin.subscribers.index') }}">Subscribers</a>
+        <a class="{{ request()->routeIs('configs.*')?'active':'' }}" href="{{ route('admin.configs.index') }}">Site Config</a>
+        <a class="{{ request()->routeIs('releases.*')?'active':'' }}" href="{{ route('admin.releases.index') }}">Version Updates</a>
+        <a class="{{ request()->routeIs('logs.*')?'active':'' }}" href="{{ route('admin.logs.index') }}">Operation Log</a>
+        <a class="{{ request()->routeIs('ai.*')?'active':'' }}" href="{{ route('admin.ai.index') }}">AI Assist</a>
     </nav>
     <div class="nb-admin-main">
         @if(session('success'))<div class="nb-alert nb-alert-ok">{{ session('success') }}</div>@endif

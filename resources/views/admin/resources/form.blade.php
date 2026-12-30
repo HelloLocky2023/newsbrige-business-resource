@@ -2,7 +2,7 @@
 @section('title',$item->exists?'Edit Tool':'New Tool')
 @section('content')
 <div class="nb-admin-card"><h2>{{ $item->exists?'Edit':'Create' }} tool resource</h2>
-<form method="post" action="{{ $item->exists?route('resources.update',$item):route('resources.store') }}">@csrf @if($item->exists)@method('PUT')@endif
+<form method="post" action="{{ $item->exists?route('admin.resources.update',$item):route('admin.resources.store') }}">@csrf @if($item->exists)@method('PUT')@endif
 <div class="nb-grid nb-grid-2">
 <div class="nb-field"><label class="nb-label">Tool name</label><input class="nb-input" name="title" maxlength="255" value="{{ old('title',$item->title) }}" required></div>
 <div class="nb-field"><label class="nb-label">Slug</label><input class="nb-input" name="slug" value="{{ old('slug',$item->slug) }}" placeholder="auto-generated"></div>
@@ -20,6 +20,6 @@
 </div>
 <div class="nb-field"><label class="nb-label">Additional review (HTML, optional)</label><textarea class="nb-textarea" name="content">{{ old('content',$item->content) }}</textarea></div>
 <div class="nb-grid nb-grid-2"><div class="nb-field"><label class="nb-label">SEO title</label><input class="nb-input" name="seo_title" maxlength="255" value="{{ old('seo_title',$item->seo_title) }}"></div><div class="nb-field"><label class="nb-label">SEO description</label><input class="nb-input" name="seo_description" maxlength="500" value="{{ old('seo_description',$item->seo_description) }}"></div></div>
-<div style="margin-top:18px"><button class="nb-btn nb-btn-primary">Save tool</button> <a class="nb-btn nb-btn-outline" href="{{ route('resources.index') }}">Back</a></div>
+<div style="margin-top:18px"><button class="nb-btn nb-btn-primary">Save tool</button> <a class="nb-btn nb-btn-outline" href="{{ route('admin.resources.index') }}">Back</a></div>
 </form></div>
 @endsection

@@ -53,7 +53,7 @@ class ResourceController extends Controller
         $data['slug'] = $data['slug'] ?: Str::slug($data['title']);
         $data['published_at'] = $data['status'] === 'PUBLISHED' ? now() : null;
         Resource::create($data);
-        return redirect()->route('resources.index')->with('success', 'Tool resource created.');
+        return redirect()->route('admin.resources.index')->with('success', 'Tool resource created.');
     }
 
     public function edit(Resource $resource): View

@@ -41,7 +41,7 @@ class CategoryController extends Controller
         $data = $this->valid($request);
         $data['slug'] = $data['slug'] ?: Str::slug($data['name']);
         ResourceCategory::create($data);
-        return redirect()->route('categories.index')->with('success', 'Category created.');
+        return redirect()->route('admin.categories.index')->with('success', 'Category created.');
     }
 
     public function edit(ResourceCategory $category): View
