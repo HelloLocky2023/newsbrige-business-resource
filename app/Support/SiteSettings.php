@@ -25,13 +25,19 @@ class SiteSettings
 
     public static function get(string $key, ?string $default = null): string
     {
-        return (string) Cache::rememberForever('site-config:'.$key, function () use ($key, $default) {
-            $row = SiteConfig::where('config_key', $key)->first();
-            if ($row && $row->config_value !== null && $row->config_value !== '') {
-                return (string) $row->config_value;
-            }
-            return (string) ($default ?? (self::DEFAULTS[$key] ?? ''));
-        });
+        $fallback = (string) ($default ?? (self::DEFAULTS[$key] ?? ''));
+        try {
+            return (string) Cache::rememberForever('site-config:'.$key, function () use ($key, $fallback) {
+                $row = SiteConfig::where('config_key', $key)->first();
+                if ($row && $row->config_value !== null && $row->config_value !== '') {
+                    return (string) $row->config_value;
+                }
+                return $fallback;
+            });
+        } catch (\Throwable $e) {
+            // Cache/database unavailable must never take the site down.
+            return $fallback;
+        }
     }
 
     public static function all(): array
@@ -41,6 +47,16 @@ class SiteSettings
             $out[$row->config_key] = (string) $row->config_value;
         }
         return $out;
+    }
+
+    /** Safe before migrations or when the database/cache is unavailable. */
+    public static function safeAll(): array
+    {
+        try {
+            return self::all();
+        } catch (\Throwable $e) {
+            return self::DEFAULTS;
+        }
     }
 
     public static function flush(): void

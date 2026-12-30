@@ -16,10 +16,19 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        View::share('settings', SiteSettings::all());
+        // Composer callbacks run only when a view is rendered, so artisan can
+        // bootstrap (and run migrations) before any application table exists.
+        View::composer('*', function ($view) {
+            $view->with('settings', SiteSettings::safeAll());
+        });
+
         View::composer('layouts.app', function ($view) {
-            $navCategories = ResourceCategory::where('type', 'article')
-                ->orderBy('sort_order')->get(['name', 'slug', 'module']);
+            try {
+                $navCategories = ResourceCategory::where('type', 'article')
+                    ->orderBy('sort_order')->get(['name', 'slug', 'module']);
+            } catch (\Throwable $e) {
+                $navCategories = collect();
+            }
             $view->with('navCategories', $navCategories);
         });
     }
