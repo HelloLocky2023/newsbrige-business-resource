@@ -167,7 +167,7 @@ backup_database() {
     log "Backing up ${db} before any migration"
     if mysqldump --defaults-extra-file="$cnf" \
         --single-transaction --quick --routines --triggers --events \
-        --default-character-set=utf8mb4 --hex-blob "$db" | gzip > "$out"; then
+        --no-tablespaces --default-character-set=utf8mb4 --hex-blob "$db" | gzip > "$out"; then
         [[ -s "$out" ]] || die "backup produced an empty file"
         chmod 600 "$out"
         ok "Backup written: ${out} ($(du -h "$out" | cut -f1))"
@@ -202,8 +202,11 @@ optimize_and_permissions() {
     log "Invalidating only Newsbrige site-config cache keys"
     local k
     while IFS= read -r k; do
-        [[ -n "$k" ]] && redis-cli -h 127.0.0.1 -p 6379 DEL "$k" >/dev/null
+        if [[ -n "$k" ]]; then
+            redis-cli -h 127.0.0.1 -p 6379 DEL "$k" >/dev/null || true
+        fi
     done < <(redis-cli -h 127.0.0.1 -p 6379 --scan --pattern '*newsbrige*site-config*' 2>/dev/null || true)
+    ok "Project cache keys invalidated"
     php artisan config:cache >/dev/null
     php artisan route:cache >/dev/null
     php artisan view:cache >/dev/null

@@ -20,7 +20,8 @@ printf '[client]\nhost=127.0.0.1\nport=3306\nuser=%s\npassword=%s\n' "$USER" "$P
 mkdir -p "$BACKUP_DIR"; chmod 750 "$BACKUP_DIR"
 OUT="$BACKUP_DIR/${DB}_$(date '+%Y%m%d_%H%M%S').sql.gz"
 if mysqldump --defaults-extra-file="$CNF" --single-transaction --quick \
-    --routines --triggers --events --default-character-set=utf8mb4 --hex-blob \
+    --routines --triggers --events --no-tablespaces \
+    --default-character-set=utf8mb4 --hex-blob \
     "$DB" | gzip > "$OUT"; then
     [[ -s "$OUT" ]] || { rm -f "$OUT"; echo "FAIL empty backup"; exit 1; }
     chmod 600 "$OUT"
