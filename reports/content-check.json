@@ -1,0 +1,55 @@
+{
+  "stats": {
+    "articles": {
+      "files": 9,
+      "words": 15484,
+      "slugs": [
+        "build-a-content-marketing-engine",
+        "cash-flow-management-for-small-businesses",
+        "document-your-workflows-with-sops",
+        "email-marketing-for-small-businesses",
+        "first-90-days-of-lead-generation",
+        "from-market-research-to-a-launch-checklist",
+        "how-to-write-a-business-plan-that-actually-gets-used",
+        "small-business-operations-checklist",
+        "validate-your-startup-idea-before-spending-money"
+      ]
+    },
+    "case-studies": {
+      "files": 3,
+      "words": 6399,
+      "slugs": [
+        "basecamp-shape-up-method",
+        "buffer-public-transparency-playbook",
+        "content-led-seo-documented-playbooks"
+      ]
+    },
+    "tools": {
+      "files": 3,
+      "words": 6382,
+      "slugs": [
+        "google-search-console-for-business-owners",
+        "notion-for-business-operations",
+        "wave-accounting-for-small-business"
+      ]
+    },
+    "templates": {
+      "files": 7,
+      "words": 5802,
+      "slugs": [
+        "business-operations-checklist",
+        "business-plan-template",
+        "cash-flow-forecast-template",
+        "employee-onboarding-checklist",
+        "marketing-plan-template",
+        "startup-budget-template",
+        "weekly-business-planner"
+      ]
+    }
+  },
+  "total_files": 22,
+  "total_words": 34067,
+  "template_files": 7,
+  "errors": [],
+  "warnings": []
+}

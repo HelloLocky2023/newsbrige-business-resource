@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "business-plan-template",
+    "file": "business-plan-template.docx",
+    "name": "Business Plan Template.docx",
+    "type": "DOCX"
+  },
+  {
+    "slug": "startup-budget-template",
+    "file": "startup-budget-template.xlsx",
+    "name": "Startup Budget Template.xlsx",
+    "type": "XLSX"
+  },
+  {
+    "slug": "cash-flow-forecast-template",
+    "file": "cash-flow-forecast-template.xlsx",
+    "name": "Cash Flow Forecast Template.xlsx",
+    "type": "XLSX"
+  },
+  {
+    "slug": "marketing-plan-template",
+    "file": "marketing-plan-template.docx",
+    "name": "Marketing Plan Template.docx",
+    "type": "DOCX"
+  },
+  {
+    "slug": "weekly-business-planner",
+    "file": "weekly-business-planner.pdf",
+    "name": "Weekly Business Planner.pdf",
+    "type": "PDF"
+  },
+  {
+    "slug": "business-operations-checklist",
+    "file": "business-operations-checklist.csv",
+    "name": "Business Operations Checklist.csv",
+    "type": "CSV"
+  },
+  {
+    "slug": "employee-onboarding-checklist",
+    "file": "employee-onboarding-checklist.csv",
+    "name": "Employee Onboarding Checklist.csv",
+    "type": "CSV"
+  }
+]
