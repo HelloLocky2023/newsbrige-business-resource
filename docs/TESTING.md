@@ -177,3 +177,40 @@ sets or resets it from stdin/hidden prompt.
   `/admin/password`; the credentials file can then be removed from the server.
 - AI assist is enabled for editorial suggestions only; no AI content is
   auto-published.
+
+## 11. Post-delivery redeployment verification (2026-12-31)
+
+A full `./deploy.sh` (update mode) was rerun on the production server to close
+out the earlier run whose output was truncated by a proxy 502. Exit code 0,
+`DEPLOY SUCCESS` printed. Verified idempotency end to end:
+
+| Check | Result |
+|---|---|
+| Working tree | `b80d3c2`, unchanged after pull |
+| Shared infrastructure | read-only check passed; MySQL/Redis still loopback-only |
+| Composer | `Nothing to install, update or remove` from the lock file |
+| Front-end build | Vite build succeeded, `public/build/manifest.json` present |
+| Pre-migration backup | `newsbrige_20261230_205617.sql.gz` (100K, mode 600) |
+| Migrations | `Nothing to migrate` (6 migrations all `Ran`) |
+| Seeders | all 5 `DONE`, content re-seeded by slug, no duplicates |
+| Redis invalidation | only `*newsbrige*site-config*` keys touched |
+| Nginx / PHP-FPM | config unchanged, reload/restart successful |
+| HTTP health checks | 11 routes 200, unknown path 404 |
+
+Independent server-side health check after the deploy: `php8.3-fpm`, `nginx`,
+`mysql`, `redis-server` all active; `nginx -t` successful; `ss -lnt` shows
+3306/33060/6379 bound to loopback only; Laravel 12.78.0; all 12 local HTTP
+probes 200; no errors/exceptions in `laravel.log`; 6 timestamped backups
+retained. Database counts unchanged: 12 article, 7 template, 7 template_file,
+3 resource, 34 resource_category, 5 site_release, 13 site_config,
+1 admin_user, 1 contact_message, 1 newsletter_subscriber.
+
+Public re-check over `https://newsbrige.com`: 11 routes 200, unknown path 404,
+`robots.txt` contains `Sitemap: https://newsbrige.com/sitemap.xml`, and the home
+canonical is `https://newsbrige.com` (no `http://` leakage).
+
+**Fix applied in this pass:** `composer.lock` and `package-lock.json` were
+generated on the server but never committed, so a fresh `--install` would have
+resolved different dependency versions. Both are now version-controlled at the
+production-tested versions; see `docs/DEPLOYMENT.md` §2 "Dependency
+reproducibility".

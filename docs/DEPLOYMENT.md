@@ -101,6 +101,23 @@ What `--install` does, in order:
 Any failure aborts; existing database and Redis data are left untouched. The
 pre-migration backup is always taken before step 6.
 
+### Dependency reproducibility
+
+`composer.lock` and `package-lock.json` are committed to the repository and are
+the exact versions running in production (77 PHP packages, 167 npm packages,
+lockfile v3). `deploy.sh` therefore always runs `composer install` from the lock
+file and `npm ci`, so a fresh `--install` on a new machine resolves the same
+dependency graph instead of silently upgrading. Update them deliberately:
+
+```bash
+composer update --lock          # or composer require <pkg>
+npm install <pkg> --save-dev
+git add composer.lock package-lock.json && git commit -m "Bump dependencies"
+```
+
+Never delete the lock files on the server: without them `composer install`
+behaves like an update and `deploy.sh` falls back to `npm install`.
+
 ## 3. Subsequent releases
 
 ```bash

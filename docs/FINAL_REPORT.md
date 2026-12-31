@@ -101,5 +101,5 @@ cd /opt/newsbrige-business-resource
 | 内容库与模板 | `content/`, `storage/app/public/templates/`, `content/templates/manifest.json`, `docs/CONTENT.md` |
 | 环境样例 / 忽略规则 | `.env.example`, `.gitignore` |
 | 部署 | `deploy.sh`, `deploy/nginx/newsbrige.conf`, `scripts/bash/backup.sh`, `docs/DEPLOYMENT.md` |
-| 辅助工具 | `scripts/python/`（含 `requirements.txt`, `check_content.py`, `generate_templates.py`）, `package.json`, `vite.config.js` |
+| 辅助工具 | `scripts/python/`（含 `requirements.txt`, `check_content.py`, `generate_templates.py`）, `package.json`, `composer.lock`, `package-lock.json`, `vite.config.js` |
 | 文档 | `README.md`, `docs/SEO.md`, `docs/AI.md`, `docs/TESTING.md`, `docs/FINAL_REPORT.md` |
