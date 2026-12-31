@@ -215,3 +215,22 @@ generated on the server but never committed, so a fresh `--install` would have
 resolved different dependency versions. Both are now version-controlled at the
 production-tested versions; see `docs/DEPLOYMENT.md` §2 "Dependency
 reproducibility".
+
+## 12. RSS feed hidden (2026-12-31)
+
+At the owner's request the RSS feed was removed from the public surface. The
+`/rss.xml` route, `SeoController::rss()`, the `seo.rss` view, the
+`<link rel="alternate" type="application/rss+xml">` discovery tag and the
+footer "RSS Feed" link were all removed; the About page copy no longer mentions
+a feed, and `deploy/nginx/newsbrige.conf` rejects `/rss.xml` with 404 +
+`Cache-Control: no-store`. `robots.txt` intentionally has **no** `Disallow`
+line for it (that would advertise the path). `deploy.sh` now asserts the 404
+during health checks, so a regression fails the deploy.
+
+Verified on the server and over `https://newsbrige.com`: `/rss.xml` 404
+(`cf-cache-status: DYNAMIC`, no stale edge cache), home / sitemap / robots /
+admin-login still 200, zero `application/rss+xml` or "RSS Feed" strings in the
+home HTML, no rss entry in the sitemap or robots.txt. Admin release notes were
+synced: `v1.0.3` renamed "SEO foundations" without RSS, new `v1.0.5`
+"Feed visibility" (6 notes total). The tables above describing the earlier
+release are historical; the current expectation for `/rss.xml` is 404.
