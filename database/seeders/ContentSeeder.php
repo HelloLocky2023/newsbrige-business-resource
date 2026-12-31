@@ -202,7 +202,7 @@ class ContentSeeder extends Seeder
         }
         $path = 'public/templates/'.($entry['file'] ?? '');
         $full = storage_path('app/'.$path);
-        TemplateFile::firstOrCreate(
+        $item = TemplateFile::firstOrCreate(
             ['template_id' => $template->id, 'file_path' => $path],
             [
                 'file_name' => $entry['name'] ?? basename($path),
@@ -210,6 +210,11 @@ class ContentSeeder extends Seeder
                 'file_size' => is_file($full) ? filesize($full) : 0,
             ]
         );
+        // The files may only appear after a later Git deploy; keep the stored
+        // size in sync so the admin and detail pages show real numbers.
+        if (is_file($full) && (int) $item->file_size !== filesize($full)) {
+            $item->forceFill(['file_size' => filesize($full)])->save();
+        }
         return 1;
     }
 }

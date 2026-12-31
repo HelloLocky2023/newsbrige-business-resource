@@ -1,0 +1,13 @@
+Area,Check,Owner,Frequency,Evidence,Status,Notes
+Cash,Issue invoices on delivery day,Owner,Daily,Invoice log,,
+Cash,Review overdue invoices and next follow-up,Owner,Weekly,Cash block notes,,
+Cash,Check bills due in next 14 days against balance,Owner,Weekly,13-week forecast,,
+Cash,Reconcile bank transactions to invoices/receipts,Owner,Monthly,Reconciliation file,,
+Delivery,Assign status to every open order,Lead,Daily,Status list,,
+Delivery,Review at-risk orders and recovery step,Lead,Weekly,Operations log,,
+Delivery,Time five deliveries and compare to estimate,Lead,Monthly,Time log,,
+Communication,Send status note to every open-order customer,Lead,Weekly,Sent folder,,
+Customer,Log verbatim objections and complaints,Owner,Weekly,Operations log,,
+Suppliers,Review recurring subscriptions and supplier due dates,Owner,Monthly,Statement,,
+Improvement,Close one repeated exception with a written rule,Owner,Weekly,Operations log,,
+Capacity,Record orders handled per week at acceptable quality,Owner,Quarterly,Delivery log,,
