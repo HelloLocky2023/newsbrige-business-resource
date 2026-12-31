@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Newsbrige">
+  <rect width="64" height="64" rx="14" fill="#0d2137"/>
+  <path d="M13 45 Q32 17 51 45" fill="none" stroke="#0f766e" stroke-width="6" stroke-linecap="round"/>
+  <path d="M13 45 H51" stroke="#8fd6cc" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="32" cy="19" r="4.5" fill="#d98e26"/>
+</svg>

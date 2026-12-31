@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" role="img" aria-label="Six connected business resource sections">
+  <rect width="420" height="260" rx="18" fill="#f1f7f6"/>
+  <path d="M60 196 Q210 40 360 196" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+  <path d="M60 196 H360" stroke="#c9ddd9" stroke-width="2" stroke-linecap="round"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">
+    <g><circle cx="60" cy="196" r="20" fill="#0d2137"/><text x="60" y="200" fill="#ffffff">01</text></g>
+    <g><circle cx="120" cy="150" r="20" fill="#0f766e"/><text x="120" y="154" fill="#ffffff">02</text></g>
+    <g><circle cx="180" cy="112" r="20" fill="#0d2137"/><text x="180" y="116" fill="#ffffff">03</text></g>
+    <g><circle cx="240" cy="112" r="20" fill="#0f766e"/><text x="240" y="116" fill="#ffffff">04</text></g>
+    <g><circle cx="300" cy="150" r="20" fill="#0d2137"/><text x="300" y="154" fill="#ffffff">05</text></g>
+    <g><circle cx="360" cy="196" r="20" fill="#d98e26"/><text x="360" y="200" fill="#ffffff">06</text></g>
+  </g>
+  <g fill="#0d2137" opacity=".55" font-family="Arial, Helvetica, sans-serif" font-size="10" text-anchor="middle">
+    <text x="60" y="232">START</text><text x="120" y="188">RUN</text><text x="180" y="150">GROW</text>
+    <text x="240" y="150">USE</text><text x="300" y="188">CHOOSE</text><text x="360" y="232">LEARN</text>
+  </g>
+</svg>

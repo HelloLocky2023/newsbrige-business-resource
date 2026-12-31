@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    @if(!empty($settings['favicon']))<link rel="icon" href="{{ $settings['favicon'] }}">@endif
+    <link rel="icon" type="image/svg+xml" href="{{ !empty($settings['favicon']) ? $settings['favicon'] : asset('images/favicon.svg') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @yield('seo')
 </head>

@@ -33,6 +33,7 @@
     <div class="nb-wrap">
         <div class="nb-section-head">
             <div><span class="nb-eyebrow">Explore</span><h2>Explore Business Resources</h2><p>Six sections organised around the work you actually have to do, from validating an idea to keeping customers.</p></div>
+            <img class="nb-explore-art" src="{{ asset('images/resource-map.svg') }}" alt="Diagram of six connected Newsbrige resource sections: start, run, grow, use, choose and learn" width="420" height="260" loading="lazy" decoding="async">
         </div>
         <div class="nb-grid nb-grid-3">
             <a class="nb-tile" href="{{ route('module.start') }}"><span class="num">01 / START</span><h3>Start a Business</h3><p>Ideas, business planning, market research and launch checklists.</p></a>
