@@ -242,12 +242,17 @@ ensure_admin_credentials() {
         return 0
     fi
     local cnf; cnf=$(mysql_cnf); TMPFILES+=("$cnf")
+    local db; db=$(read_env_value DB_DATABASE)
     local pending
     # "Never logged in and active" is the reliable signal for a freshly seeded
     # account. Do not compare created_at with NOW(): Laravel stores UTC while
-    # MySQL NOW() uses the server's local time zone.
-    pending=$(mysql --defaults-extra-file="$cnf" -Nse \
-        "SELECT COUNT(*) FROM admin_user WHERE last_login_at IS NULL AND status = 'ACTIVE'" 2>/dev/null || echo 0)
+    # MySQL NOW() uses the server's local time zone. -D selects the project DB.
+    local err; err=$(mktemp /tmp/nbdeployerr.XXXXXX); chmod 600 "$err"; TMPFILES+=("$err")
+    pending=$(mysql --defaults-extra-file="$cnf" -D "$db" -Nse \
+        "SELECT COUNT(*) FROM admin_user WHERE last_login_at IS NULL AND status = 'ACTIVE'" 2>"$err" || echo 0)
+    if [[ -s "$err" ]]; then
+        warn "admin lookup diagnostics: $(sed -E 's/(password=)[^[:space:]]+/\1<redacted>/Ig' "$err" | head -2)"
+    fi
     if [[ "$pending" != "1" ]]; then
         warn "Admin account already in use; password left unchanged. Reset with 'php artisan admin:password' if needed."
         return 0
