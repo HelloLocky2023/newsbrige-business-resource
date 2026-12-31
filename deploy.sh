@@ -50,7 +50,7 @@ done
 [[ $EUID -eq 0 ]] || die "run as root (needed for permissions, nginx and php-fpm reload)"
 
 TMPFILES=()
-cleanup() { for f in "${TMPFILES[@]:-}"; do [[ -n "${f:-}" ]] && rm -f "$f"; done; }
+cleanup() { for f in "${TMPFILES[@]:-}"; do [[ -n "${f:-}" ]] && rm -f "$f"; done; return 0; }
 trap cleanup EXIT
 
 # ---------------------------------------------------------------- environment
@@ -164,15 +164,23 @@ backup_database() {
     local db; db=$(read_env_value DB_DATABASE)
     mkdir -p "$BACKUP_DIR"; chmod 750 "$BACKUP_DIR"
     local out="$BACKUP_DIR/${db}_$(date '+%Y%m%d_%H%M%S').sql.gz"
+    local err; err=$(mktemp /tmp/nbdeployerr.XXXXXX); chmod 600 "$err"; TMPFILES+=("$err")
     log "Backing up ${db} before any migration"
     if mysqldump --defaults-extra-file="$cnf" \
         --single-transaction --quick --routines --triggers --events \
-        --no-tablespaces --default-character-set=utf8mb4 --hex-blob "$db" | gzip > "$out"; then
+        --no-tablespaces --default-character-set=utf8mb4 --hex-blob "$db" 2>"$err" | gzip > "$out"; then
         [[ -s "$out" ]] || die "backup produced an empty file"
         chmod 600 "$out"
         ok "Backup written: ${out} ($(du -h "$out" | cut -f1))"
+        # MySQL 8.4 emits a benign PROCESS-privilege warning for the project
+        # account even with --no-tablespaces. Surface any OTHER diagnostic.
+        local extra
+        extra=$(sed -E 's/(password=)[^[:space:]]+/\1<redacted>/Ig' "$err" \
+                | grep -viE 'PROCESS privilege|when trying to dump tablespaces' || true)
+        [[ -z "$extra" ]] || warn "mysqldump diagnostics: ${extra}"
     else
         rm -f "$out"
+        sed -E 's/(password=)[^[:space:]]+/\1<redacted>/Ig' "$err" >&2 || true
         die "backup failed — aborting before migration, existing data untouched"
     fi
     # Retention: only this project's own backup files.
@@ -219,6 +227,39 @@ optimize_and_permissions() {
     ok "Permissions set for storage/ and bootstrap/cache/"
 }
 
+# The AdminUserSeeder never prints or stores a generated password. On the first
+# install, set a strong one and write it to a root-only, gitignored file. An
+# existing account that has already been used is never overwritten.
+ensure_admin_credentials() {
+    [[ "$MODE" == "install" ]] || return 0
+    local cred="$APP_DIR/storage/app/admin-credentials.txt"
+    if [[ -f "$cred" ]]; then
+        ok "Admin credentials file already present (untouched)"
+        return 0
+    fi
+    local cnf; cnf=$(mysql_cnf)
+    local pending
+    pending=$(mysql --defaults-extra-file="$cnf" -Nse \
+        "SELECT COUNT(*) FROM admin_user WHERE last_login_at IS NULL AND created_at > DATE_SUB(NOW(), INTERVAL 6 HOUR)" 2>/dev/null || echo 0)
+    if [[ "$pending" != "1" ]]; then
+        warn "Admin account already in use; password left unchanged. Reset with 'php artisan admin:password' if needed."
+        return 0
+    fi
+    local pw
+    pw=$(openssl rand -base64 36 | tr -dc 'A-Za-z0-9#@%+=_' | head -c 24)
+    printf '%s' "$pw" | php artisan admin:password --email=admin@newsbrige.com >/dev/null
+    umask 077
+    {
+        printf 'Newsbrige admin initial credentials (root-only, generated at deploy)\n'
+        printf 'URL: https://newsbrige.com/admin\n'
+        printf 'Email: admin@newsbrige.com\n'
+        printf 'Password: %s\n' "$pw"
+        printf 'Change this password at /admin/password after first login.\n'
+    } > "$cred"
+    chmod 600 "$cred"; chown root:root "$cred"
+    ok "Admin initial credentials written to ${cred} (value never logged)"
+}
+
 configure_nginx() {
     local src="$APP_DIR/deploy/nginx/${SITE_NAME}"
     local dst="/etc/nginx/sites-available/${SITE_NAME}"
@@ -262,6 +303,7 @@ main() {
     install_dependencies
     run_migrations
     optimize_and_permissions
+    ensure_admin_credentials
     configure_nginx
     health_check
     log "DEPLOY SUCCESS — no shared service modified, no data dropped, no Redis flush"

@@ -26,3 +26,4 @@ Thumbs.db
 .phpunit.cache
 /temp
 *.sql.gz
+/storage/app/admin-credentials.txt
