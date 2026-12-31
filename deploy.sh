@@ -311,12 +311,17 @@ health_check() {
     local host="newsbrige.com"
     local code
     for path in "/" "/admin/login" "/templates" "/tools-resources" "/case-studies" \
-                "/sitemap.xml" "/robots.txt" "/rss.xml" "/about-us" "/contact"; do
+                "/sitemap.xml" "/robots.txt" "/about-us" "/contact"; do
         code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 \
                     -H "Host: ${host}" "http://127.0.0.1${path}" 2>/dev/null || echo 000)
         [[ "$code" == "200" ]] || die "health check failed: ${path} returned ${code}"
         ok "HTTP 200 ${path}"
     done
+    # RSS is deliberately hidden; fail the deploy if it becomes public again.
+    code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 \
+                -H "Host: ${host}" "http://127.0.0.1/rss.xml" 2>/dev/null || echo 000)
+    [[ "$code" == "404" ]] || die "RSS endpoint must stay hidden: /rss.xml returned ${code}"
+    ok "HTTP 404 /rss.xml (RSS hidden)"
     code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 \
                 -H "Host: ${host}" "http://127.0.0.1/this-page-does-not-exist" 2>/dev/null || echo 000)
     [[ "$code" == "404" ]] || die "404 handling failed (got ${code})"

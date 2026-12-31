@@ -48,10 +48,4 @@ class SeoController extends Controller
         return response()->view('seo.robots', compact('base'))->header('Content-Type', 'text/plain; charset=UTF-8');
     }
 
-    public function rss(): Response
-    {
-        $base = rtrim((string) config('app.url'), '/');
-        $items = Article::where('status', 'PUBLISHED')->orderByDesc('published_at')->limit(30)->get();
-        return response()->view('seo.rss', compact('items', 'base'))->header('Content-Type', 'application/rss+xml; charset=UTF-8');
-    }
 }

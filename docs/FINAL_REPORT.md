@@ -27,7 +27,7 @@ Newsbrige 全球创业与商业运营资源平台已完成设计、开发、内�
 | About / Privacy / Contact / Terms / Disclaimer / Copyright | 完成 |
 | 联系表单（CSRF、 honeypot、限流、字段与邮箱校验、留言入库）与 Newsletter 入库 | 完成 |
 | 完整后台：登录/退出/改密、Dashboard、文章/模板/资源/分类/留言/配置/版本更新（最近 5 条）/订阅/日志/AI | 完成 |
-| SEO：独立 Title/Description、Canonical、OG、Twitter、JSON-LD（Organization/WebSite/Article/BreadcrumbList/FAQ）、Sitemap(69 URL)、Robots、RSS、语义化 Slug、Breadcrumb、301 机制、图片 ALT 与延迟加载、内链、移动端 | 完成 |
+| SEO：独立 Title/Description、Canonical、OG、Twitter、JSON-LD（Organization/WebSite/Article/BreadcrumbList/FAQ）、Sitemap(69 URL)、Robots、语义化 Slug、Breadcrumb、301 机制、图片 ALT 与延迟加载、内链、移动端 | 完成 |
 | GA4 / GSC 预留（仅占位，未虚构接入） | 完成 |
 | 服务端 AI 辅助（OpenAI 兼容网关适配，Key 仅存 `.env`，失败不影响站点，结果不自动发布） | 完成 |
 | Python 辅助工具链（英文/SEO 检查、模板生成、requirements.txt）与 Node 前端构建 | 完成 |

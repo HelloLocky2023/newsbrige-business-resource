@@ -70,12 +70,11 @@
                 </ul>
             </div>
             <div>
-                <h4>Legal &amp; Feeds</h4>
+                <h4>Legal</h4>
                 <ul>
                     <li><a href="{{ route('page.disclaimer') }}">Disclaimer</a></li>
                     <li><a href="{{ route('page.copyright') }}">Copyright</a></li>
                     <li><a href="{{ route('sitemap') }}">Sitemap</a></li>
-                    <li><a href="{{ route('rss') }}">RSS Feed</a></li>
                 </ul>
             </div>
         </div>

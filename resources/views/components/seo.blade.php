@@ -83,7 +83,6 @@
 <meta name="twitter:title" content="{{ $pageTitle }}">
 <meta name="twitter:description" content="{{ $pageDescription }}">
 @if($gsc)<meta name="google-site-verification" content="{{ $gsc }}">@endif
-<link rel="alternate" type="application/rss+xml" title="{{ $brand }} RSS" href="{{ $base }}/rss.xml">
 @foreach($schema as $block)
 <script type="application/ld+json">{!! json_encode($block, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 @endforeach

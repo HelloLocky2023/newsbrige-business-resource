@@ -9,7 +9,7 @@
 | Open Graph / Twitter Card | `og:type`, `og:title`, `og:description`, `og:url`, `og:site_name`, `twitter:card`, `twitter:title`, `twitter:description` |
 | XML Sitemap | `/sitemap.xml` (`SeoController::sitemap`), published articles, case studies, templates, tools, categories and static pages |
 | Robots.txt | `/robots.txt` with sitemap reference |
-| RSS | `/rss.xml`, latest published content only |
+| RSS | **Intentionally not exposed.** No route, no `<link rel="alternate">` feed discovery, no footer link, and Nginx returns 404 with `no-store` for `/rss.xml` |
 | Image ALT | All images/icons in Blade use `alt` or are decorative SVG with `aria-hidden` |
 | Breadcrumb | `<x-breadcrumbs>` component, mirrored by `BreadcrumbList` JSON-LD |
 | Schema.org | `Organization`, `WebSite` + `SearchAction`, `Article`, `BreadcrumbList`, and `FAQPage` **only** when the article HTML actually contains a parsed FAQ section |
@@ -40,8 +40,9 @@
 /tools-resources/{slug} Tool detail
 /search?q=              Search articles, templates, tools
 /about-us /privacy /terms /disclaimer /copyright /contact
-/sitemap.xml /robots.txt /rss.xml
+/sitemap.xml /robots.txt
 /admin                  Admin (noindex by robots directives)
+/rss.xml                404 by design (feed not public)
 /api/v1/*               RESTful API
 ```
 

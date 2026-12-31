@@ -35,7 +35,8 @@ Flexible). All checks below were run on the live server, not against mocks.
 | `/search?q=cash+flow` | 200 | 200 |
 | `/search?q=zzqqxy123` | 200 + no-results message | 200 ("No results", "Try a…") |
 | `/about-us`, `/contact`, `/privacy`, `/terms`, `/disclaimer`, `/copyright` | 200 | 200 |
-| `/sitemap.xml`, `/robots.txt`, `/rss.xml` | 200 | 200 |
+| `/sitemap.xml`, `/robots.txt` | 200 | 200 |
+| `/rss.xml` (feed hidden by request) | 404 | 404 (no `Cache-Control` storage) |
 | `/articles/build-a-content-marketing-engine` | 200 | 200 |
 | `/nonexistent-page` | 404 | 404 (custom error view) |
 
@@ -127,7 +128,7 @@ sets or resets it from stdin/hidden prompt.
 | JSON-LD | 2 blocks on home, 4 on an article (Organization, WebSite, Article, BreadcrumbList, FAQPage where applicable) |
 | XML Sitemap | 69 `<loc>` entries, all `https://newsbrige.com/...` |
 | Robots.txt | Laravel-generated: `User-agent: *`, `Allow: /`, `Disallow: /admin`, `/storage/`, `/vendor/`, `Sitemap: https://newsbrige.com/sitemap.xml` |
-| RSS | 12 `<item>` entries |
+| RSS | deliberately hidden: `/rss.xml` 404, no `application/rss+xml` discovery tag, no footer link, no copy mentioning a feed |
 | Breadcrumbs | present on article, category, tool, template, case-study and static pages |
 | Image ALT / lazy loading | original SVG illustration on home with descriptive `alt`, `loading="lazy"`, `decoding="async"`; SVG favicon |
 | Internal links | 81 absolute internal links on home, plus related-resource blocks on detail pages |

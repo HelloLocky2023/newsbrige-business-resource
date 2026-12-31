@@ -44,7 +44,7 @@ Route::post('/newsletter', [Front\NewsletterController::class, 'store'])
 
 Route::get('/sitemap.xml', [Front\SeoController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [Front\SeoController::class, 'robots'])->name('robots');
-Route::get('/rss.xml', [Front\SeoController::class, 'rss'])->name('rss');
+// RSS is intentionally not exposed: no route, no feed discovery, no link.
 
 /*
 |--------------------------------------------------------------------------

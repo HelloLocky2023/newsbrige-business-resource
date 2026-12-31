@@ -22,7 +22,7 @@
         <h2>How we handle facts</h2>
         <p>We avoid invented statistics, fabricated customer quotes, made-up revenue figures and unverifiable tool pricing. Where pricing or a claim depends on an external source, we point to the vendor's official page and record a verification date. Templates are created for this site rather than copied from third-party libraries.</p>
         <h2>How the site is built</h2>
-        <p>Content is stored in a MySQL database and rendered server-side, so the full text of every guide is available in the page HTML. Search, categories, related resources, the sitemap and the RSS feed are generated from the same published content. The admin area is used to review and publish material; nothing is auto-published by an automated generator.</p>
+        <p>Content is stored in a MySQL database and rendered server-side, so the full text of every guide is available in the page HTML. Search, categories, related resources and the sitemap are generated from the same published content. The admin area is used to review and publish material; nothing is auto-published by an automated generator.</p>
         <h2>Contact</h2>
         <p>Use the <a href="{{ route('contact.create') }}">Contact Us</a> page for corrections, questions and resource suggestions.</p>
     </div>
