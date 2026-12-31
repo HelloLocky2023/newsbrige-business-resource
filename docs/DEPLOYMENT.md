@@ -140,6 +140,12 @@ idempotently (matched on slug), refreshes caches and reloads services. No data
 is deleted. `./deploy.sh --check` performs the read-only checks only;
 `--skip-migrate` skips migration + seed.
 
+If the release changes `deploy.sh` itself, `fetch_code()` detects the changed
+blob and `main()` re-execs the new script with the same arguments (bash reads a
+running script incrementally, so without this the rest of the run would still be
+old code). You will see one `deploy.sh was updated by git — restarting with the
+new version` line followed by a normal full run.
+
 ## 4. Backup and restore
 
 ```bash

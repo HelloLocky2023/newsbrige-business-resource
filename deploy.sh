@@ -47,6 +47,9 @@ for arg in "$@"; do
     esac
 done
 
+DEPLOY_ARGS=("$@")
+NEED_REEXEC=0
+
 [[ $EUID -eq 0 ]] || die "run as root (needed for permissions, nginx and php-fpm reload)"
 
 TMPFILES=()
@@ -91,8 +94,15 @@ fetch_code() {
     fi
     cd "$APP_DIR"
     log "Updating working tree from origin/$BRANCH"
+    # bash reads this script incrementally; if git reset replaces deploy.sh
+    # itself, the remainder of THIS run would still be the old code. Detect it
+    # and let main() re-exec the freshly checked-out script.
+    local before after
+    before="$(git hash-object deploy.sh 2>/dev/null || true)"
     git fetch --quiet origin "$BRANCH"
     git reset --hard --quiet "origin/$BRANCH"
+    after="$(git hash-object deploy.sh 2>/dev/null || true)"
+    [[ -n "$before" && -n "$after" && "$before" != "$after" ]] && NEED_REEXEC=1
     ok "Working tree at $(git rev-parse --short HEAD)"
 }
 
@@ -318,6 +328,10 @@ main() {
     check_environment
     [[ "$MODE" == "check" ]] && { ok "check mode complete"; exit 0; }
     fetch_code
+    if [[ "$NEED_REEXEC" == "1" ]]; then
+        log "deploy.sh was updated by git — restarting with the new version"
+        exec bash "$APP_DIR/deploy.sh" "${DEPLOY_ARGS[@]}"
+    fi
     check_env_file
     verify_db_identity
     install_dependencies
