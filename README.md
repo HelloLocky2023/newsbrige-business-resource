@@ -147,6 +147,7 @@ Nginx config: `deploy/nginx/newsbrige.conf`. Scheduled backup:
 | `docs/AI.md` | Server-side AI assist, gateway format, safety limits |
 | `docs/CONTENT.md` | Content inventory, counts, template manifest |
 | `docs/TESTING.md` | Functional test report (live production verification) |
+| `docs/FINAL_REPORT.md` | Delivery status, environment, counts, update/deploy procedure |
 | `docs/DATABASE.md` | Table design and relationships |
 
 ## License / copyright
