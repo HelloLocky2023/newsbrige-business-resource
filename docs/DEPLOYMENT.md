@@ -72,6 +72,16 @@ printf '%s' 'YOUR_NEW_PASSWORD' | php artisan admin:password --email=admin@newsb
 ```
 
 Redeployments never overwrite the password of an account that has been used.
+Because `optimize_and_permissions` applies a blanket `chown`/`chmod` to
+`storage/` on every deploy, it explicitly re-applies `root:root 0600` to the
+credentials file afterwards, so the file can never drift to a
+web-user-readable mode.
+
+Once you have changed the password at `/admin/password`, delete this file:
+
+```bash
+sudo rm -f /opt/newsbrige-business-resource/storage/app/admin-credentials.txt
+```
 
 ```bash
 cd /opt/newsbrige-business-resource

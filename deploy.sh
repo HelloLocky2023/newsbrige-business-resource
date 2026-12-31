@@ -227,6 +227,14 @@ optimize_and_permissions() {
     chown -R "${WEB_USER}:${WEB_USER}" storage bootstrap/cache
     find storage bootstrap/cache -type d -exec chmod 775 {} \;
     find storage bootstrap/cache -type f -exec chmod 664 {} \;
+    # The blanket chown/chmod above also touches the admin credentials file on
+    # every update deploy (ensure_admin_credentials only runs on --install).
+    # Reclaim it every time so it never becomes www-data-readable 664.
+    local cred="$APP_DIR/storage/app/admin-credentials.txt"
+    if [[ -f "$cred" ]]; then
+        chown root:root "$cred"
+        chmod 600 "$cred"
+    fi
     [[ -L public/storage ]] || php artisan storage:link >/dev/null 2>&1 || true
     ok "Permissions set for storage/ and bootstrap/cache/"
 }
