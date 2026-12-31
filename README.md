@@ -88,18 +88,33 @@ and CSV documents registered in `content/templates/manifest.json`.
 ## Admin initialisation
 
 `AdminUserSeeder` creates one administrator **only if no admin user exists** —
-it never resets or overwrites an existing password.
+it never resets or overwrites an existing password. Its random password is
+never printed or stored; the deployment script finishes the provisioning:
 
-- `ADMIN_INITIAL_EMAIL` (optional, default `admin@newsbrige.com`)
-- `ADMIN_INITIAL_PASSWORD` (optional, must be ≥12 chars; otherwise a random
-  32-hex password is generated)
+- On the first `--install`, `deploy.sh` sets a strong random password and writes
+  it to `storage/app/admin-credentials.txt` (mode `0600`, root-owned, gitignored,
+  never logged). Read it on the server with:
+  `sudo cat /opt/newsbrige-business-resource/storage/app/admin-credentials.txt`
+- An admin account that has already been used (has a `last_login_at`) is never
+  touched by redeployments.
+- To set or reset a password explicitly, without exposing the value on the
+  command line or in logs:
 
-With `ADMIN_INITIAL_PASSWORD` unset, retrieve the generated password once via a
-server-side `php artisan tinker` session and store it in a password manager.
+  ```bash
+  printf '%s' 'YOUR_NEW_PASSWORD' | php artisan admin:password --email=admin@newsbrige.com
+  # or, on an interactive terminal (hidden prompt):
+  php artisan admin:password
+  ```
+
+- Optional seed-time values: `ADMIN_INITIAL_EMAIL`, `ADMIN_INITIAL_PASSWORD`
+  (≥12 chars). When set, put the same value in your password manager and remove
+  it from `.env` after the first login.
+
 Passwords are stored with `Hash::make`; login is rate-limited
 (`throttle:6,1`); the `admin` guard uses its own session provider; password
 changes require `min:12` + confirmation. All admin write operations are
-recorded in `admin_operation_log`.
+recorded in `admin_operation_log`. Change the initial password at
+`/admin/password` after first login.
 
 ## Deployment
 

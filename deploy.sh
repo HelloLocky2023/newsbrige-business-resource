@@ -121,15 +121,19 @@ check_env_file() {
     ok ".env present with all required keys (values hidden)"
 }
 
+# Prints the path of a 0600 temp client config. NOTE: this runs in command
+# substitution (a subshell), so the CALLER must add the returned path to
+# TMPFILES in the parent shell — otherwise cleanup cannot remove it and an
+# EXIT trap over an empty array also returns 1 (falsely failing the deploy).
 mysql_cnf() {
-    local f; f=$(mktemp /tmp/nbdeploy.XXXXXX); chmod 600 "$f"; TMPFILES+=("$f")
+    local f; f=$(mktemp /tmp/nbdeploy.XXXXXX); chmod 600 "$f"
     printf '[client]\nhost=127.0.0.1\nport=3306\nuser=%s\npassword=%s\n' \
         "$(read_env_value DB_USERNAME)" "$(read_env_value DB_PASSWORD)" > "$f"
     printf '%s' "$f"
 }
 
 verify_db_identity() {
-    local cnf; cnf=$(mysql_cnf)
+    local cnf; cnf=$(mysql_cnf); TMPFILES+=("$cnf")
     local db; db=$(read_env_value DB_DATABASE)
     mysql --defaults-extra-file="$cnf" -Nse "SELECT 1" >/dev/null 2>&1 \
         || { warn "The existing database account does not accept the password in .env."; \
@@ -160,7 +164,7 @@ install_dependencies() {
 
 # ---------------------------------------------------------------- backup
 backup_database() {
-    local cnf; cnf=$(mysql_cnf)
+    local cnf; cnf=$(mysql_cnf); TMPFILES+=("$cnf")
     local db; db=$(read_env_value DB_DATABASE)
     mkdir -p "$BACKUP_DIR"; chmod 750 "$BACKUP_DIR"
     local out="$BACKUP_DIR/${db}_$(date '+%Y%m%d_%H%M%S').sql.gz"
@@ -237,7 +241,7 @@ ensure_admin_credentials() {
         ok "Admin credentials file already present (untouched)"
         return 0
     fi
-    local cnf; cnf=$(mysql_cnf)
+    local cnf; cnf=$(mysql_cnf); TMPFILES+=("$cnf")
     local pending
     pending=$(mysql --defaults-extra-file="$cnf" -Nse \
         "SELECT COUNT(*) FROM admin_user WHERE last_login_at IS NULL AND created_at > DATE_SUB(NOW(), INTERVAL 6 HOUR)" 2>/dev/null || echo 0)

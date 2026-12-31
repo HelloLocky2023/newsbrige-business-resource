@@ -55,6 +55,24 @@ If the account `newsbrige@127.0.0.1` exists but the `.env` password does not
 match, `deploy.sh` **stops and reports the mismatch** — it never alters an
 existing account, as required.
 
+**Admin credentials:** `AdminUserSeeder` never prints the password it generates.
+On the first `--install`, `deploy.sh` sets a strong random password and writes it
+to `/opt/newsbrige-business-resource/storage/app/admin-credentials.txt`
+(`0600`, root-owned, gitignored, never in logs). Read it on the server:
+
+```bash
+sudo cat /opt/newsbrige-business-resource/storage/app/admin-credentials.txt
+```
+
+Log in at `/admin/login` and change the password at `/admin/password`. To set or
+reset it later without exposing the value in a command line or log:
+
+```bash
+printf '%s' 'YOUR_NEW_PASSWORD' | php artisan admin:password --email=admin@newsbrige.com
+```
+
+Redeployments never overwrite the password of an account that has been used.
+
 ```bash
 cd /opt/newsbrige-business-resource
 ./deploy.sh --install
@@ -72,9 +90,11 @@ What `--install` does, in order:
 7. Clear/rebuild config, route and view caches; invalidate only
    `*newsbrige*site-config*` Redis keys (never `FLUSHDB`).
 8. `chown` storage + bootstrap/cache to `www-data`, create `storage:link`.
-9. Install `deploy/nginx/newsbrige.conf` into sites-available/enabled,
+9. On first install only, provision admin credentials to a root-only file
+   (step 8 runs first so its permissions are not altered).
+10. Install `deploy/nginx/newsbrige.conf` into sites-available/enabled,
    `nginx -t`, reload Nginx, restart PHP-FPM.
-10. HTTP health checks for `/`, `/admin/login`, `/templates`,
+11. HTTP health checks for `/`, `/admin/login`, `/templates`,
     `/tools-resources`, `/case-studies`, `/sitemap.xml`, `/robots.txt`,
     `/rss.xml`, `/about-us`, `/contact` and a 404 path.
 
